@@ -1,6 +1,5 @@
-# Ignore the all files in the naukri_profile directory
+# Ignore all files in naukri_profile
 naukri_profile/
 
-
+# Ignore git attributes file
 .gitattributes
-
