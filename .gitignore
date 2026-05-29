@@ -1,4 +1,6 @@
+# Ignore the all files in the naukri_profile directory
 naukri_profile/
+
 
 .gitattributes
 
