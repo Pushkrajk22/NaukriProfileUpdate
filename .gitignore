@@ -3,3 +3,11 @@ naukri_profile/
 
 # Ignore git attributes file
 .gitattributes
+
+# Ignore Python bytecode files
+__pycache__/
+*.pyc
+*.pyo
+
+# Ignore Resume files
+Resume/
