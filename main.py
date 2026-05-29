@@ -5,8 +5,11 @@ from pathlib import Path
 from datetime import datetime
 import shutil
 
+from telegram_notifer import send_telegram_message
+
 RESUME_FILE = "Resume\\Pushkraj Kulkarni.pdf"
 
+telegram_logs = []
 
 def create_updated_resume():
     original_file = Path(RESUME_FILE)
@@ -32,6 +35,7 @@ def update_resume(page1):
             )
 
             print(f"Uploaded: {updated_resume_path}")
+            telegram_logs.append(f"Uploaded: {updated_resume_path}")
 
             locator = page.locator("#attachCV")
 
@@ -40,6 +44,7 @@ def update_resume(page1):
 
     except Exception as e:
         print(f"An error occurred: {e}")
+        telegram_logs.append(f"Error: {e}")
 
 with sync_playwright() as p:
     browser = p.chromium.launch_persistent_context(
@@ -54,8 +59,6 @@ with sync_playwright() as p:
     # page.pause()
     print("Program completed")
 
-    # Example:
-    # click edit
-    # add/remove space in headline
-    # save
-
+    # Send Telegram notifications
+    for log in telegram_logs:
+        send_telegram_message(log)

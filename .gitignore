@@ -11,3 +11,6 @@ __pycache__/
 
 # Ignore Resume files
 Resume/
+
+.env
+
