@@ -30,6 +30,7 @@ def update_resume(page1):
     updated_resume_path = create_updated_resume()
 
     try:
+
             page1.locator("#attachCV").set_input_files(
                 updated_resume_path
             )
@@ -37,24 +38,33 @@ def update_resume(page1):
             print(f"Uploaded: {updated_resume_path}")
             telegram_logs.append(f"Uploaded: {updated_resume_path}")
 
-            locator = page.locator("#attachCV")
+            # locator = page1.locator("#attachCV")
 
-            locator.highlight()
-            time.sleep(5)
+            # locator.highlight()
+            time.sleep(1)
 
     except Exception as e:
         print(f"An error occurred: {e}")
+        print("Url is",page1.url)
+        print("Page title is", page1.title())
+        page1.screenshot(path="debug.png", full_page=True)
         telegram_logs.append(f"Error: {e}")
+    finally:
+        # Clean up the updated resume file
+        Path(updated_resume_path).unlink(missing_ok=True)
 
 with sync_playwright() as p:
     browser = p.chromium.launch_persistent_context(
         "naukri_profile",
-        headless=False
+        headless=False,
+        args=[
+        "--disable-blink-features=AutomationControlled"
+    ]
     )
-
     page = browser.new_page()
 
     page.goto("https://www.naukri.com/mnjuser/profile")
+
     update_resume(page)
     # page.pause()
     print("Program completed")
