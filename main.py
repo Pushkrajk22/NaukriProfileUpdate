@@ -65,6 +65,9 @@ with sync_playwright() as p:
 
     page.goto("https://www.naukri.com/mnjuser/profile")
 
+    # wait for the page to load
+    time.sleep(5)
+
     update_resume(page)
     # page.pause()
     print("Program completed")
