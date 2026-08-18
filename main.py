@@ -41,7 +41,20 @@ def update_resume(page1):
             # locator = page1.locator("#attachCV")
 
             # locator.highlight()
-            time.sleep(1)
+
+            # Wait for Naukri's successful upload confirmation
+            success_message = page1.get_by_text(
+                "Resume has been successfully uploaded.",
+                exact=True
+            )
+
+            success_message.wait_for(state="visible", timeout=30000)
+
+            print("Resume upload confirmed successfully.")
+            telegram_logs.append("Resume upload confirmed successfully.")
+
+            # Give the browser a moment to release the file handle
+            time.sleep(2)
 
     except Exception as e:
         print(f"An error occurred: {e}")
@@ -53,6 +66,7 @@ def update_resume(page1):
         # Clean up the updated resume file
         Path(updated_resume_path).unlink(missing_ok=True)
 
+
 with sync_playwright() as p:
     browser = p.chromium.launch_persistent_context(
         "naukri_profile",
@@ -63,15 +77,22 @@ with sync_playwright() as p:
     )
     page = browser.new_page()
 
-    page.goto("https://www.naukri.com/mnjuser/profile")
+    try:
+        page.goto("https://www.naukri.com/mnjuser/profile")
 
-    # wait for the page to load
-    time.sleep(5)
+        # wait for the page to load
+        time.sleep(5)
 
-    update_resume(page)
-    # page.pause()
-    print("Program completed")
+        update_resume(page)
+        # page.pause()
+        print("Program completed")
+
+    except Exception as e:
+        print(f"An error occurred: {e}")
+        telegram_logs.append(f"Error: {e}")
 
     # Send Telegram notifications
     for log in telegram_logs:
         send_telegram_message(log)
+
+
