@@ -11,6 +11,17 @@ RESUME_FILE = "Resume\\Pushkraj Kulkarni.pdf"
 
 telegram_logs = []
 
+import sys
+
+log_file = open("./Logs/NaukriAutomation.log", "a", encoding="utf-8")
+
+sys.stdout = log_file
+
+
+# Your application
+# Functions imported from functions.py will also write here
+
+
 def create_updated_resume():
     original_file = Path(RESUME_FILE)
 
@@ -68,6 +79,7 @@ def update_resume(page1):
 
 
 with sync_playwright() as p:
+    print(f"============Running for Date: {datetime.now().strftime('%Y-%m-%d')}=============\n")
     browser = p.chromium.launch_persistent_context(
         "naukri_profile",
         headless=False,
@@ -96,3 +108,4 @@ with sync_playwright() as p:
         send_telegram_message(log)
 
 
+print(f"{"="*50}=\n")
