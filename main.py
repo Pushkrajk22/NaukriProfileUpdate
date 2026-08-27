@@ -79,7 +79,7 @@ def update_resume(page1):
 
 
 with sync_playwright() as p:
-    print(f"============Running for Date: {datetime.now().strftime('%Y-%m-%d')}=============\n")
+    print(f"============Running at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}=============\n")
     browser = p.chromium.launch_persistent_context(
         "naukri_profile",
         headless=False,
